@@ -1,16 +1,16 @@
 {
   "name": "@cocreate/resize",
   "version": "3.0.0",
-  "description": "A light weight resize handler make any element resizable by adding data attributes or usinng init object. Great for Customized text box or text area.",
+  "description": "Declarative browser component for resizing selected elements, with HTML attributes and a programmatic initialization API.",
   "keywords": [
+    "javascript",
+    "browser",
     "resize",
-    "low-code",
-    "realtime",
-    "realtime-framework",
-    "collaboration",
-    "shared-editing",
-    "html5-framework",
-    "javascript-framework"
+    "resizable",
+    "dom",
+    "html",
+    "declarative",
+    "cocreatejs"
   ],
   "publishConfig": {
     "access": "public"
