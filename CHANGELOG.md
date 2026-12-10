@@ -1,3 +1,10 @@
+## [3.0.2](https://github.com/CoCreateJS/resize/compare/v3.0.1...v3.0.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* update CoCreate dependency ranges ([f45bef4](https://github.com/CoCreateJS/resize/commit/f45bef4c20144b912bcc8b0402768142daf7fb46))
+
 ## [3.0.1](https://github.com/CoCreateJS/resize/compare/v3.0.0...v3.0.1) (2026-12-10)
 
 
