@@ -1,85 +1,126 @@
-# CoCreate-resize
+# CoCreate Resize
 
-A light weight resize handler make any element resizable by adding data attributes or usinng init object. Great for Customized text box or text area. Take it for a spin in our [playground!](https://CoCreateJS.com/docs/resize)
+Declarative, lightweight, geometry-based resizing for DOM elements. Resize detects pointer proximity to an element's edges and corners without requiring physical handle elements.
 
-![minified](https://img.badgesize.io/https://cdn.CoCreateJS.com/resize/latest/CoCreate-resize.min.js?style=flat-square&label=minified&color=orange)
-![gzip](https://img.badgesize.io/https://cdn.CoCreateJS.com/resize/latest/CoCreate-resize.min.js?compression=gzip&style=flat-square&label=gzip&color=yellow)
-![brotli](https://img.badgesize.io/https://cdn.CoCreateJS.com/resize/latest/CoCreate-resize.min.js?compression=brotli&style=flat-square&label=brotli)
-![GitHub latest release](https://img.shields.io/github/v/release/CoCreateJS/resize?style=flat-square)
-![License](https://img.shields.io/github/license/CoCreateJS/resize?style=flat-square)
-![Hiring](https://img.shields.io/static/v1?style=flat-square&label=&message=Hiring&color=blueviolet)
+## Installation
 
-![CoCreate-resize](https://cdn.CoCreateJS.com/docs/CoCreate-resize.gif)
-
-## [Docs & Demo](https://CoCreateJS.com/docs/resize)
-
-For a complete guide and working demo refer to the [doumentation](https://CoCreateJS.com/docs/resize)
-
-## CDN
+```sh
+npm install @cocreate/resize
+```
 
 ```html
 <script src="https://cdn.CoCreateJS.com/resize/latest/CoCreate-resize.min.js"></script>
 ```
 
+The following documentation describes the development branch. Published npm and CDN versions may differ.
+
+## Declarative resizing
+
 ```html
-<script src="https://cdn.CoCreateJS.com/resize/latest/CoCreate-resize.min.css"></script>
+<div resizable></div>
 ```
 
-## NPM
+By default, all four edges and four corners are enabled with a 10px interaction threshold. The threshold is measured inward from the element's bounding rectangle in CSS pixels.
 
-```shell
-$ npm i @cocreate/resize
+### Select boundaries
+
+When any directional attribute is present, only explicitly declared boundaries are enabled. Corners are independent of adjacent edges.
+
+```html
+<div resizable resize-right></div>
+<div resizable resize-right resize-bottom></div>
+<div resizable resize-bottom-right></div>
 ```
 
-## yarn
+| Attribute | Boundary |
+| --- | --- |
+| `resizable` | Enable resizing |
+| `resize-threshold` | Default threshold for enabled boundaries |
+| `resize-top` | Top |
+| `resize-right` | Right |
+| `resize-bottom` | Bottom |
+| `resize-left` | Left |
+| `resize-top-left` | Top-left |
+| `resize-top-right` | Top-right |
+| `resize-bottom-left` | Bottom-left |
+| `resize-bottom-right` | Bottom-right |
 
-```shell
-$ yarn install @cocreate/resize
+### Thresholds
+
+```html
+<!-- All eight boundaries, 5px -->
+<div resizable resize-threshold="5"></div>
+
+<!-- Right edge only, 20px -->
+<div resizable resize-right="20"></div>
+
+<!-- Right and bottom-right, independent thresholds -->
+<div resizable resize-threshold="10"
+    resize-right
+    resize-bottom-right="25"></div>
 ```
 
-# Table of Contents
+Empty directional attributes inherit the global threshold. Missing or invalid positive numeric thresholds fall back to the inherited default. Directional attributes are presence-based; remove an attribute to exclude that boundary when other directional attributes remain. Removing all directional attributes restores all eight boundaries. Enabled corners take precedence over edges.
 
-- [Table of Contents](#table-of-contents)
-- [Announcements](#announcements)
-- [Roadmap](#roadmap)
-- [How to Contribute](#how-to-contribute)
-- [About](#about)
-- [License](#license)
+Resize reads values through `element.getAttribute()`. In environments with CoCreate's operator-aware Element prototype, threshold expressions can therefore be resolved by that prototype without a separate Evaluate dependency in Resize.
 
-<a name="announcements"></a>
+## Interaction
 
-# Announcements
+Resize uses pointer events and pointer capture, updates the cursor near enabled boundaries, and applies dimensions to the target element. Positioned elements also receive left/top adjustments when resizing from those boundaries. Grid children have basic grid-span resizing support. The `resizing` attribute is present during an active drag.
 
-All updates to this library are documented in our [CHANGELOG](https://github.com/CoCreateJS/resize/blob/master/CHANGELOG.md) and [releases](https://github.com/CoCreateJS/resize/releases). You may also subscribe to email for releases and breaking changes.
+Elements with `resizable` are initialized automatically, including dynamically inserted elements. Removing the attribute or setting `resizable="false"` disables automatic resizing.
 
-<a name="roadmap"></a>
+## Automatic height
 
-# Roadmap
+```html
+<textarea height="auto"></textarea>
 
-If you are interested in the future direction of this project, please take a look at our open [issues](https://github.com/CoCreateJS/resize/issues) and [pull requests](https://github.com/CoCreateJS/resize/pulls). We would love to hear your feedback.
+<select multiple height="auto">
+    <option>One</option>
+    <option>Two</option>
+</select>
+```
 
-<a name="about"></a>
+Textareas adjust their height to their content on initialization and input. Multiple selects adjust their size to the number of options.
 
-# About
+## JavaScript API
 
-CoCreate-resize is guided and supported by the CoCreate Developer Experience Team.
+```js
+import resize from "@cocreate/resize";
 
-Please Email the Developer Experience Team [here](mailto:develop@CoCreateJS.com) in case of any queries.
+resize.init();
 
-CoCreate-resize is maintained and funded by CoCreate. The names and logos for CoCreate are trademarks of CoCreate, LLC.
+const element = document.querySelector("#panel");
+const context = resize.initElement(element);
 
-<a name="contribute"></a>
+// Stop resizing and remove listeners.
+context.destroy();
+```
 
-# How to Contribute
+- `init({ selector, root })`: initialize matching descendants; defaults to enabled resizable elements in the document.
+- `initElement(element)`: initialize one element and return its resize context.
+- `autoResizeElement(element)`: update automatic textarea height or multiple-select size.
+- `element.resize`: current resize context, including active state, direction and calculated bounds.
 
-We encourage contribution to our libraries (you might even score some nifty swag), please see our [CONTRIBUTING](https://github.com/CoCreateJS/resize/blob/master/CONTRIBUTING.md) guide for details.
+## Decorative handles
 
-We want this library to be community-driven, and CoCreate led. We need your help to realize this goal. To help make sure we are building the right things in the right order, we ask that you create [issues](https://github.com/CoCreateJS/resize/issues) and [pull requests](https://github.com/CoCreateJS/resize/pulls) or merely upvote or comment on existing issues or pull requests.
+Physical handles are not required for resizing. Decorative CSS is separate from interaction geometry. The planned optional `resize-handles` class will support square (default), circle and rectangle styles, with rectangle using L-shaped corners and edge bars. These new styles are not yet included in the development CSS.
 
-We appreciate your continued support, thank you!
+## Integration
 
+Resize owns resizing geometry and DOM dimension changes. External value propagation belongs to CoCreate Events. Canvas-specific coordinate handling and consumer migrations are separate work.
 
-<a name="license"></a>
-# License
+The current development implementation still requires browser regression validation for responsive grids, automatic-height observation and Editor collaboration. Existing consumers may require migration from the previous child-handle markup.
 
-[The MIT License (MIT)](https://github.com/CoCreateJS/resize/blob/master/LICENSE)
+## Documentation and community
+
+- [Documentation and demo](https://CoCreateJS.com/docs/resize)
+- [Releases](https://github.com/CoCreateJS/resize/releases)
+- [Issues](https://github.com/CoCreateJS/resize/issues)
+- [Pull requests](https://github.com/CoCreateJS/resize/pulls)
+
+## License
+
+[MIT](https://github.com/CoCreateJS/resize/blob/dev/LICENSE)
+
+Maintained by CoCreate.
