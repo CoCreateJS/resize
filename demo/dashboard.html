@@ -116,7 +116,7 @@
 							state_to="form-fields"></div>
 						<div
 							state_id="datatable"
-							state-filter-query-value=""
+							state.filter-value=""
 							state_to="module_id"></div>
 					</a>
 				</li>
@@ -200,11 +200,10 @@
 					class="overflow:auto display:flex flex-direction:column width:100% height:calc(100vh_-_160px) bottom:10px margin-right:5px">
 					<div
 						array="modules"
-						filter-sort-key="main-menu-position"
-						filter-sort-direction="asc"
-						filter-query-key="main-menu-position"
-						filter-query-value="0"
-						filter-value-type="number"
+						filter.sort[0].key="main-menu-position"
+						filter.sort[0].direction="asc"
+						filter-key="query.main-menu-position"
+						filter='{"query":{"main-menu-position":0}}'
 						render-query="[template]">
 						<!-- Template -->
 						<li
@@ -237,8 +236,8 @@
 									key="name"></span>
 								<div
 									state-array="module_activities"
-									state-filter-query-key="module_id"
-									state-filter-value="{{object._id}}"
+									state.filter-key="query.module_id"
+									state.filter-value="{{object._id}}"
 									state_to="datatable"></div>
 								<div
 									state-array="module_activities"
@@ -256,7 +255,7 @@
 									state_to="render"></div>
 								<div
 									state-value="{{object._id}}"
-									state-filter-value="{{object._id}}"
+									state.filter-value="{{object._id}}"
 									state_to="module-form"></div>
 							</a>
 							<div
@@ -279,7 +278,7 @@
 										src="/assets/svg/plus.svg"></i>
 									<div
 										state-value="{{object._id}}"
-										state-filter-value="{{object._id}}"
+										state.filter-value="{{object._id}}"
 										state_to="module_id"></div>
 									<div
 										state-array="files"
@@ -393,7 +392,7 @@
 				class="display:grid grid-auto-rows:50px gap:10px grid-template-columns:repeat(auto-fill,minmax(50px,1fr))"
 				dnd-group-key="dashboard"
 				array="files"
-				filter-limit="20"
+				filter.limit="20"
 				render-query="[template]"
 				droppable="true">
 				<div
@@ -411,14 +410,14 @@
 								$<span
 									array=""
 									object
-									filter-query-key="total"
+									filter-key="query.total"
 									chart-operator="sum"
 									>4000</span
 								>
 							</h2>
 							<div
-								filter-query-key="status"
-								filter-query-value="completed"></div>
+								filter-key="query.status"
+								filter-value="completed"></div>
 							<!--<i class="fas fa-chart-line color:green font-size:16px padding:0px_15px"></i>-->
 							<span
 								class="cocreate-badge background:green round font-size:12px"
@@ -453,7 +452,7 @@
 					<div
 						state_id="module-form"
 						state-value=""
-						state-filter-query-value=""
+						state.filter-value=""
 						state_to="module_id"></div>
 					<div
 						state_id="form"
